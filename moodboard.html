@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akito — Direcciones de identidad visual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600;700&family=Instrument+Serif&family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: #f4f4f1;
+            color: #1a1a1a;
+            line-height: 1.5;
+        }
+        .page { max-width: 1180px; margin: 0 auto; padding: 56px 32px 80px; }
+        .intro { margin-bottom: 56px; }
+        .kicker {
+            display: inline-flex; align-items: center; gap: 8px;
+            font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: #6a7866;
+            padding: 6px 14px;
+            background: rgba(106,170,30,0.1);
+            border-radius: 999px;
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: clamp(36px, 5vw, 52px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+        .lede {
+            font-size: 17px;
+            color: #5a5a5a;
+            max-width: 720px;
+            line-height: 1.55;
+        }
+        .direction {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 12px 40px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.04);
+        }
+        .direction-head {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            min-height: 280px;
+        }
+        @media (max-width: 720px) {
+            .direction-head { grid-template-columns: 1fr; min-height: auto; }
+        }
+        .logo-stage {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 48px 32px;
+            position: relative;
+            overflow: hidden;
+        }
+        .meta-stage {
+            padding: 36px 36px 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            background: white;
+        }
+        .dir-tag {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #95a3a0;
+            margin-bottom: 8px;
+        }
+        .dir-name {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 8px;
+        }
+        .dir-pitch {
+            font-size: 14px;
+            color: #5a5a5a;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        .swatches {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+        .swatch {
+            flex: 1;
+            height: 44px;
+            border-radius: 8px;
+            display: flex;
+            align-items: flex-end;
+            padding: 6px 8px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 9px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
+        }
+        .swatch.light { color: #1a1a1a; text-shadow: none; }
+        .type-spec {
+            display: flex;
+            gap: 14px;
+            font-size: 11px;
+            color: #95a3a0;
+            margin-top: 4px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+        }
+        .type-spec span strong { color: #1a1a1a; font-weight: 700; }
+        .pros-cons {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            border-top: 1px solid rgba(0,0,0,0.06);
+        }
+        @media (max-width: 540px) {
+            .pros-cons { grid-template-columns: 1fr; }
+        }
+        .pc-cell {
+            padding: 22px 32px;
+        }
+        .pc-cell.left { border-right: 1px solid rgba(0,0,0,0.06); }
+        @media (max-width: 540px) {
+            .pc-cell.left { border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); }
+        }
+        .pc-label {
+            font-size: 10px;
+            font-weight: 800;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+        }
+        .pc-label.go { color: #2e9e6a; }
+        .pc-label.no { color: #c75050; }
+        .pc-cell p {
+            font-size: 13px;
+            color: #3a3a3a;
+            line-height: 1.55;
+        }
+
+        /* ────── DIRECTION 1 — SAGE CONTINUUM ────── */
+        .d1 .logo-stage { background: #edf2e7; }
+        .d1-logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 72px;
+            letter-spacing: -0.04em;
+            color: #1e2a18;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .d1-logo .dot {
+            width: 14px; height: 14px;
+            border-radius: 999px;
+            background: #6aaa1e;
+            margin-bottom: 12px;
+            box-shadow: 0 0 0 6px rgba(106,170,30,0.15);
+        }
+
+        /* ────── DIRECTION 2 — CONFIANZA NOCTURNA ────── */
+        .d2 .logo-stage { background: #0e1830; }
+        .d2-logo {
+            font-family: 'Instrument Serif', serif;
+            font-weight: 400;
+            font-size: 80px;
+            letter-spacing: -0.02em;
+            color: #ffffff;
+            position: relative;
+        }
+        .d2-logo .ito {
+            color: #ffba47;
+            font-style: italic;
+        }
+        .d2-logo::after {
+            content: '';
+            position: absolute;
+            right: -14px; top: 22px;
+            width: 8px; height: 8px;
+            border-radius: 999px;
+            background: #ffba47;
+            box-shadow: 0 0 16px #ffba47;
+        }
+
+        /* ────── DIRECTION 3 — LATAM EDITORIAL ────── */
+        .d3 .logo-stage { background: #f0e6d6; }
+        .d3-logo {
+            font-family: 'DM Serif Display', serif;
+            font-weight: 400;
+            font-size: 88px;
+            letter-spacing: -0.035em;
+            color: #3d2817;
+            line-height: 0.9;
+            position: relative;
+        }
+        .d3-logo .underline {
+            display: block;
+            width: 44px; height: 6px;
+            background: #c2552a;
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        /* ────── DIRECTION 4 — TECH MATTE (AZUL ELÉCTRICO) ────── */
+        .d4 .logo-stage {
+            background: radial-gradient(circle at 30% 20%, #1a2b5c 0%, #050b1f 60%);
+        }
+        .d4-logo {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 72px;
+            letter-spacing: -0.045em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .d4-logo .o {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .d4-logo .o::after {
+            content: '';
+            position: absolute;
+            inset: 16px;
+            border-radius: 999px;
+            background: #4d8aff;
+            box-shadow: 0 0 28px #4d8aff, 0 0 4px #ffffff;
+        }
+
+        .reco {
+            background: linear-gradient(135deg, #1e2a18, #283520);
+            color: #e4ead8;
+            border-radius: 24px;
+            padding: 40px;
+            margin-top: 24px;
+        }
+        .reco h2 { color: white; font-size: 24px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; }
+        .reco p { color: #c8d4b8; font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+        .reco strong { color: #82cc28; }
+
+        .footer {
+            margin-top: 56px;
+            padding-top: 22px;
+            border-top: 1px solid rgba(0,0,0,0.08);
+            font-size: 12px;
+            color: #95a3a0;
+            font-family: 'JetBrains Mono', monospace;
+            display: flex; justify-content: space-between;
+        }
+
+        /* sample sentences */
+        .sample {
+            margin-top: 14px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(0,0,0,0.08);
+            font-size: 13px;
+            color: #5a5a5a;
+            font-style: italic;
+            line-height: 1.5;
+        }
+        .d1 .sample-tag { font-family: 'Plus Jakarta Sans', sans-serif; color: #1e2a18; font-weight: 700; font-style: normal; }
+        .d2 .sample-tag { font-family: 'Instrument Serif', serif; color: #0e1830; font-style: italic; font-size: 15px; }
+        .d3 .sample-tag { font-family: 'DM Serif Display', serif; color: #3d2817; font-style: normal; font-size: 15px; }
+        .d4 .sample-tag { font-family: 'Space Grotesk', sans-serif; color: #0a0a0a; font-weight: 700; font-style: normal; letter-spacing: -0.01em; }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <div class="intro">
+            <span class="kicker"><i data-lucide="palette" style="width:12px;height:12px;"></i> Akito · moodboard de identidad</span>
+            <h1>Cuatro direcciones visuales para Akito.</h1>
+            <p class="lede">No te las muestro para que elijas la "más linda" — te las muestro para que sientas <strong>qué historia querés contar</strong> antes de codear nada. Cada una resuelve una promesa de marca distinta. Lo importante: decidir el alma, no el color.</p>
+        </div>
+
+        <!-- ═══════════════════ DIRECTION 1 ═══════════════════ -->
+        <div class="direction d1">
+            <div class="direction-head">
+                <div class="logo-stage">
+                    <div class="d1-logo">akito<span class="dot"></span></div>
+                </div>
+                <div class="meta-stage">
+                    <span class="dir-tag">Dirección 01</span>
+                    <h3 class="dir-name">Sage Continuum</h3>
+                    <p class="dir-pitch">Consistencia con GuestGuide Pro. Misma paleta sage/olive, mismas familias tipográficas. Akito se siente parte del mismo "estudio de producto" que GG.</p>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#1e2a18;">#1E2A18</div>
+                        <div class="swatch" style="background:#6aaa1e;">#6AAA1E</div>
+                        <div class="swatch light" style="background:#edf2e7;">#EDF2E7</div>
+                        <div class="swatch light" style="background:#ffffff;border:1px solid #eee;">#FFFFFF</div>
+                    </div>
+                    <div class="type-spec">
+                        <span><strong>Plus Jakarta Sans</strong> · 800</span>
+                        <span><strong>Manrope</strong> · texto</span>
+                    </div>
+                    <div class="sample">
+                        <span class="sample-tag">akito.</span> Lo que tu hijo te diría al llegar.
+                    </div>
+                </div>
+            </div>
+            <div class="pros-cons">
+                <div class="pc-cell left">
+                    <div class="pc-label go">Funciona si querés…</div>
+                    <p>Construir portafolio coherente (Akito + GuestGuide + futuras apps comparten ADN). Vender a colegios <strong>boutique / orgánicos</strong> (tipo educación Waldorf, ambiental). Ahorrar trabajo de diseño aprovechando los design tokens ya construidos en GG.</p>
+                </div>
+                <div class="pc-cell">
+                    <div class="pc-label no">No funciona si…</div>
+                    <p>Querés que Akito tenga personalidad distinta a GG. El verde sage puede leerse como "ya lo vi" si la persona conoce GuestGuide — riesgo de canibalización visual entre tus propios productos.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════ DIRECTION 2 ═══════════════════ -->
+        <div class="direction d2">
+            <div class="direction-head">
+                <div class="logo-stage">
+                    <div class="d2-logo">ak<span class="ito">ito</span></div>
+                </div>
+                <div class="meta-stage">
+                    <span class="dir-tag">Dirección 02</span>
+                    <h3 class="dir-name">Confianza Nocturna</h3>
+                    <p class="dir-pitch">Azul noche profundo + acento mostaza cálido. Serifa moderna. Vibe institucional pero con calor. La marca que un director de colegio formal querría firmar contrato con.</p>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#0e1830;">#0E1830</div>
+                        <div class="swatch" style="background:#2a3760;">#2A3760</div>
+                        <div class="swatch" style="background:#ffba47;color:#0e1830;text-shadow:none;">#FFBA47</div>
+                        <div class="swatch light" style="background:#f4ede1;">#F4EDE1</div>
+                    </div>
+                    <div class="type-spec">
+                        <span><strong>Instrument Serif</strong> · logo</span>
+                        <span><strong>Manrope</strong> · texto</span>
+                    </div>
+                    <div class="sample">
+                        <span class="sample-tag">akito</span> — la presencia, certificada.
+                    </div>
+                </div>
+            </div>
+            <div class="pros-cons">
+                <div class="pc-cell left">
+                    <div class="pc-label go">Funciona si querés…</div>
+                    <p>Vender a colegios <strong>privados de élite, religiosos, bilingües formales</strong>. Transmitir solemnidad y confiabilidad. Diferenciarte 100% de GuestGuide (otro segmento, otro tono). Posicionarte como categoría premium.</p>
+                </div>
+                <div class="pc-cell">
+                    <div class="pc-label no">No funciona si…</div>
+                    <p>Querés expandir rápido a vertical "informal" (gym, eventos juveniles, coworking). El azul-serifa puede sentirse <strong>demasiado formal/aburrido</strong> en esos contextos. Tampoco rinde bien si el cliente es colegio popular o público.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════ DIRECTION 3 ═══════════════════ -->
+        <div class="direction d3">
+            <div class="direction-head">
+                <div class="logo-stage">
+                    <div class="d3-logo">Akito<span class="underline"></span></div>
+                </div>
+                <div class="meta-stage">
+                    <span class="dir-tag">Dirección 03</span>
+                    <h3 class="dir-name">LatAm Editorial</h3>
+                    <p class="dir-pitch">Terracota + crema + serifa display. Inspirado en marcas latinoamericanas premium contemporáneas (Rappi, Cabify, Casai en su mejor versión). Carácter regional sin ser folclórico.</p>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#3d2817;">#3D2817</div>
+                        <div class="swatch" style="background:#c2552a;">#C2552A</div>
+                        <div class="swatch light" style="background:#f0e6d6;">#F0E6D6</div>
+                        <div class="swatch" style="background:#5a7a3a;">#5A7A3A</div>
+                    </div>
+                    <div class="type-spec">
+                        <span><strong>DM Serif Display</strong> · logo</span>
+                        <span><strong>Manrope</strong> · texto</span>
+                    </div>
+                    <div class="sample">
+                        <span class="sample-tag">Akito</span> — la palabra que cuida.
+                    </div>
+                </div>
+            </div>
+            <div class="pros-cons">
+                <div class="pc-cell left">
+                    <div class="pc-label go">Funciona si querés…</div>
+                    <p>Posicionarte como <strong>marca LatAm contemporánea</strong> con orgullo regional. Diferenciarte del "tech minimal gringo" y conectar emocionalmente con el cliente panameño/latinoamericano. Bueno para narrativa de prensa y storytelling de fundador.</p>
+                </div>
+                <div class="pc-cell">
+                    <div class="pc-label no">No funciona si…</div>
+                    <p>Tu mercado prioritario incluye <strong>expansión rápida a EE.UU. o Europa</strong>. La paleta terracota se lee como "marca regional" y puede limitarte. Tampoco escala bien a verticales fríos/corporativos (oficinas tech, salud).</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════ DIRECTION 4 ═══════════════════ -->
+        <div class="direction d4">
+            <div class="direction-head">
+                <div class="logo-stage">
+                    <div class="d4-logo">akit<span class="o">o</span></div>
+                </div>
+                <div class="meta-stage">
+                    <span class="dir-tag" style="color:#4d8aff;">Dirección 04 · ELEGIDA</span>
+                    <h3 class="dir-name">Tech Matte — Azul Eléctrico</h3>
+                    <p class="dir-pitch">Midnight azul-negro profundo + azul eléctrico saturado como acento único. Tipografía geométrica precisa. La "o" como sensor/QR encendido. Vibe Linear, Stripe, Arc — tech premium sin gritar. Familia azul pero distinta del azul institucional de carnet.plus.</p>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#050b1f;">#050B1F</div>
+                        <div class="swatch" style="background:#1a2b5c;">#1A2B5C</div>
+                        <div class="swatch" style="background:#4d8aff;color:#050b1f;text-shadow:none;">#4D8AFF</div>
+                        <div class="swatch light" style="background:#f5f7fa;">#F5F7FA</div>
+                    </div>
+                    <div class="type-spec">
+                        <span><strong>Space Grotesk</strong> · logo</span>
+                        <span><strong>JetBrains Mono</strong> · UI</span>
+                    </div>
+                    <div class="sample">
+                        <span class="sample-tag">akito</span> /signal — presence in real time.
+                    </div>
+                </div>
+            </div>
+            <div class="pros-cons">
+                <div class="pc-cell left">
+                    <div class="pc-label go">Funciona si querés…</div>
+                    <p>Posicionarte como <strong>plataforma tecnológica multi-vertical</strong> desde el día uno (colegio + gym + oficina + evento). Atraer talento dev. Vender después a corporativos, salud, coworking. Tener identidad neutra que escale a EE.UU./internacional sin rediseño.</p>
+                </div>
+                <div class="pc-cell">
+                    <div class="pc-label no">No funciona si…</div>
+                    <p>Tu primer cliente es un <strong>colegio tradicional panameño</strong> que prefiere "cálido y confiable". El negro mate + verde flúor puede leerse como "demasiado techie" para un director acostumbrado a marcas institucionales. Requiere co-pitch con caso de uso para no asustar.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ═══════════════════ REFERENCIA COMPETIDOR ═══════════════════ -->
+        <div style="margin: 56px 0 32px;">
+            <span class="kicker" style="background:rgba(208,80,80,0.10);color:#a83333;"><i data-lucide="target" style="width:12px;height:12px;"></i> Referencia · competidor directo</span>
+            <h2 style="font-size:30px;font-weight:700;letter-spacing:-0.025em;margin-bottom:10px;">Contra qué te diferenciás: carnet.plus</h2>
+            <p style="font-size:15px;color:#5a5a5a;max-width:720px;line-height:1.55;">El único competidor mapeado en LatAm con tracción real (+350 colegios, Venezuela, +3 años). Su identidad define el "default" del vertical — si te parecés mucho a ellos, el cliente te ve como copia; si te diferenciás demasiado, te ve como riesgo. Esta es la lectura visual.</p>
+        </div>
+
+        <div class="direction" style="border:1px dashed rgba(0,0,0,0.12);">
+            <div class="direction-head">
+                <div class="logo-stage" style="background:linear-gradient(135deg,#0a2540,#1e4c8a);">
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:60px;letter-spacing:-0.03em;color:white;display:flex;align-items:center;gap:8px;">
+                        Carnet<span style="color:#4dd4ff;font-weight:700;">+</span>
+                    </div>
+                </div>
+                <div class="meta-stage">
+                    <span class="dir-tag" style="color:#a83333;">Referencia externa</span>
+                    <h3 class="dir-name">carnet.plus</h3>
+                    <p class="dir-pitch">Identidad institucional-tech típica de SaaS B2B latinoamericano. Azul corporativo + acento cyan, sans-serif neutro, mucha fotografía real de estudiantes/docentes, mockups multi-dispositivo en hero. Vibe: <em>"somos serios, somos software, confía en nosotros"</em>.</p>
+                    <div class="swatches">
+                        <div class="swatch" style="background:#0a2540;">#0A2540</div>
+                        <div class="swatch" style="background:#1e4c8a;">#1E4C8A</div>
+                        <div class="swatch" style="background:#4dd4ff;color:#0a2540;text-shadow:none;">#4DD4FF</div>
+                        <div class="swatch light" style="background:#f5f7fa;">#F5F7FA</div>
+                    </div>
+                    <div class="type-spec">
+                        <span><strong>Sans-serif neutro</strong> · ~Inter/Poppins</span>
+                        <span><strong>Foto real</strong> · hero</span>
+                    </div>
+                    <div class="sample" style="font-style:normal;">
+                        <span style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;color:#0a2540;font-size:15px;">Carnet<span style="color:#1e4c8a;">+</span></span> — Digitalizamos la gestión escolar.
+                    </div>
+                </div>
+            </div>
+            <div class="pros-cons">
+                <div class="pc-cell left">
+                    <div class="pc-label" style="color:#7a8a99;">Qué hacen bien</div>
+                    <p>Inspiran confianza institucional inmediata. Familiar para cualquier director — se siente "software escolar serio". Fotografía real de estudiantes humaniza el producto. Los mockups multi-dispositivo refuerzan el mensaje "funciona donde sea".</p>
+                </div>
+                <div class="pc-cell">
+                    <div class="pc-label" style="color:#7a8a99;">Dónde se quedan cortos</div>
+                    <p>Identidad <strong>indistinguible de otros SaaS escolares</strong> latinoamericanos (Eventifica, Acadeu, Kole.pe usan paletas casi idénticas). Cero personalidad memorable. No transmiten el ángulo emocional "tranquilidad del padre" — solo "eficiencia administrativa".</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mapa de diferenciación -->
+        <div style="background:white;border-radius:24px;padding:36px;margin-bottom:32px;border:1px solid rgba(0,0,0,0.06);box-shadow:0 1px 3px rgba(0,0,0,0.04);">
+            <span class="dir-tag" style="color:#95a3a0;">Mapa de diferenciación</span>
+            <h3 style="font-size:22px;font-weight:700;letter-spacing:-0.02em;margin-bottom:18px;margin-top:6px;">Qué tan lejos de carnet.plus queda cada dirección</h3>
+
+            <div style="display:flex;flex-direction:column;gap:12px;">
+                <div style="display:grid;grid-template-columns:160px 1fr 100px;align-items:center;gap:16px;">
+                    <span style="font-weight:700;font-size:14px;">01 Sage Continuum</span>
+                    <div style="height:12px;background:#f0f0ee;border-radius:999px;position:relative;overflow:hidden;">
+                        <div style="position:absolute;left:0;top:0;height:100%;width:60%;background:linear-gradient(90deg,#6aaa1e,#82cc28);border-radius:999px;"></div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;color:#5a5a5a;">Diferenciación media-alta</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:160px 1fr 100px;align-items:center;gap:16px;">
+                    <span style="font-weight:700;font-size:14px;">02 Confianza Nocturna</span>
+                    <div style="height:12px;background:#f0f0ee;border-radius:999px;position:relative;overflow:hidden;">
+                        <div style="position:absolute;left:0;top:0;height:100%;width:30%;background:linear-gradient(90deg,#c75050,#e08068);border-radius:999px;"></div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;color:#c75050;">Riesgo — comparten azul</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:160px 1fr 100px;align-items:center;gap:16px;">
+                    <span style="font-weight:700;font-size:14px;">03 LatAm Editorial</span>
+                    <div style="height:12px;background:#f0f0ee;border-radius:999px;position:relative;overflow:hidden;">
+                        <div style="position:absolute;left:0;top:0;height:100%;width:85%;background:linear-gradient(90deg,#c2552a,#e57f23);border-radius:999px;"></div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;color:#5a5a5a;">Diferenciación alta</span>
+                </div>
+
+                <div style="display:grid;grid-template-columns:160px 1fr 100px;align-items:center;gap:16px;">
+                    <span style="font-weight:700;font-size:14px;">04 Tech Matte (azul)</span>
+                    <div style="height:12px;background:#f0f0ee;border-radius:999px;position:relative;overflow:hidden;">
+                        <div style="position:absolute;left:0;top:0;height:100%;width:75%;background:linear-gradient(90deg,#1a2b5c,#4d8aff);border-radius:999px;"></div>
+                    </div>
+                    <span style="font-size:12px;font-weight:600;color:#4d8aff;">Diferenciación alta · ELEGIDA</span>
+                </div>
+            </div>
+
+            <p style="font-size:13px;color:#5a5a5a;margin-top:20px;line-height:1.6;padding-top:18px;border-top:1px dashed rgba(0,0,0,0.08);">
+                <strong>Lectura clave (actualizada):</strong> <span style="color:#4d8aff;font-weight:700;">Tech Matte ahora va con paleta azul eléctrica</span> (midnight + cobalto + acento azul saturado), no verde flúor. Sigue siendo distinto a carnet.plus porque su azul es mucho más oscuro y su acento es más saturado/digital que el cyan institucional del competidor — referencia visual: Linear, Stripe, Arc. <span style="color:#c75050;">Confianza Nocturna queda peligrosamente cerca</span> del competidor; Tech Matte (azul) se diferencia por <em>profundidad y saturación</em>, no por familia cromática.
+            </p>
+        </div>
+
+        <!-- ═══════════════════ RECOMENDACIÓN ═══════════════════ -->
+        <div class="reco" style="background:linear-gradient(135deg,#050b1f,#1a2b5c);">
+            <h2 style="color:white;">Decisión tomada: Tech Matte — Azul Eléctrico</h2>
+            <p>Carlos eligió la dirección 04 con paleta azul (en lugar del verde lima original). El resultado: una identidad <strong style="color:#4d8aff;">tech premium</strong> que comparte familia cromática con carnet.plus pero se diferencia por <em>profundidad y saturación</em>.</p>
+            <p style="margin-top:12px;"><strong style="color:#4d8aff;">Cómo se diferencia del competidor:</strong> carnet.plus usa azul institucional medio (`#0A2540` + `#1E4C8A`) con cyan claro de acento. Akito usa <em>midnight casi negro</em> (`#050B1F`) con azul eléctrico saturado (`#4D8AFF`). Es la diferencia entre "azul corporativo SaaS escolar" y "azul tech producto premium" — referencias: Linear, Stripe, Arc, Vercel.</p>
+            <p style="margin-top:12px;"><strong style="color:#4d8aff;">Trade-off honesto:</strong> al estar en familia azul, perdés la diferenciación máxima que daba el verde flúor (cae de 95% a 75% en la matriz). Lo compensás con: tipografía geométrica precisa (Space Grotesk), uso del negativo/midnight como ancla, y la "o" como sensor encendido — todos elementos que carnet.plus no tiene. Si pegás al lado las dos páginas, el observador entrenado las distingue por sofisticación visual, no por color.</p>
+            <p style="margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,0.12);"><strong style="color:#4d8aff;">Próximo paso:</strong> aplicar esta paleta al pitch.html (que hoy está en sage) y construir el primer prototipo MVP con esta identidad. La conversación cambia de "qué dirección elegimos" a "cómo lo materializamos".</p>
+        </div>
+
+        <div class="footer">
+            <span>akito — moodboard v0.1</span>
+            <span>2026-05-24</span>
+        </div>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>

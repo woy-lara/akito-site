@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Akito — Posicionamiento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --sidebar-bg:   #1e2a18;
+            --bg-main:      #edf2e7;
+            --bg-card:      #ffffff;
+            --bg-elevated:  #e4ead8;
+            --border:       rgba(80,100,55,0.13);
+            --accent:       #6aaa1e;
+            --accent-hi:    #82cc28;
+            --text:         #1a2214;
+            --text-2:       #5a6b4a;
+            --text-3:       #95a882;
+            --rose:         #d05050;
+            --emerald:      #2e9e6a;
+            --amber:        #c07820;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Manrope', -apple-system, sans-serif;
+            background: var(--bg-main);
+            color: var(--text);
+            line-height: 1.5;
+            font-feature-settings: 'ss01', 'cv11';
+        }
+        .page {
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 56px 32px 80px;
+        }
+        .brand {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+            color: var(--text-2);
+            padding: 8px 16px;
+            background: rgba(106,170,30,0.08);
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            margin-bottom: 28px;
+        }
+        .brand i { width: 14px; height: 14px; color: var(--accent); }
+        h1 {
+            font-size: clamp(36px, 5vw, 56px);
+            font-weight: 800;
+            letter-spacing: -0.035em;
+            line-height: 1.05;
+            margin-bottom: 16px;
+        }
+        h1 .hl { color: var(--accent); }
+        .subtitle {
+            font-size: 19px;
+            color: var(--text-2);
+            max-width: 720px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+        .section {
+            margin-top: 64px;
+        }
+        .section-label {
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-3);
+            margin-bottom: 14px;
+            display: inline-flex; align-items: center; gap: 8px;
+        }
+        .section-label::before {
+            content: '';
+            width: 6px; height: 6px; border-radius: 999px;
+            background: var(--accent);
+        }
+        h2 {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: -0.025em;
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+        h3 {
+            font-size: 17px;
+            font-weight: 700;
+            letter-spacing: -0.015em;
+            margin-bottom: 8px;
+        }
+        .card {
+            background: var(--bg-card);
+            border-radius: 20px;
+            padding: 28px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 3px rgba(80,100,55,0.04);
+        }
+        .card-dark {
+            background: linear-gradient(135deg, #1e2a18, #283520);
+            color: #e4ead8;
+            border-color: transparent;
+        }
+        .card-dark h2, .card-dark h3 { color: #ffffff; }
+        .card-dark p { color: #c8d4b8; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        @media (max-width: 720px) {
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        }
+        .matrix {
+            background: var(--bg-card);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(80,100,55,0.04);
+        }
+        .matrix-row {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            align-items: center;
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            gap: 16px;
+        }
+        .matrix-row:last-child { border-bottom: none; }
+        .matrix-row.head {
+            background: var(--bg-elevated);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-2);
+        }
+        .matrix-feature { font-weight: 600; font-size: 14px; color: var(--text); }
+        .matrix-cell { text-align: center; }
+        .yes, .no, .partial {
+            display: inline-flex; align-items: center; gap: 6px;
+            font-size: 13px; font-weight: 700;
+            padding: 6px 12px;
+            border-radius: 999px;
+        }
+        .yes { background: rgba(46,158,106,0.12); color: var(--emerald); }
+        .no  { background: rgba(208,80,80,0.10); color: var(--rose); }
+        .partial { background: rgba(192,120,32,0.12); color: var(--amber); }
+        .yes i, .no i, .partial i { width: 12px; height: 12px; }
+        .pill {
+            display: inline-flex; align-items: center; gap: 6px;
+            padding: 4px 10px;
+            background: rgba(106,170,30,0.12);
+            color: var(--accent);
+            border-radius: 999px;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+        }
+        .step {
+            display: flex; gap: 16px; align-items: flex-start;
+            padding: 16px 0;
+            border-bottom: 1px dashed var(--border);
+        }
+        .step:last-child { border-bottom: none; }
+        .step-num {
+            flex-shrink: 0;
+            width: 36px; height: 36px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: white;
+            font-weight: 800; font-size: 14px;
+            display: flex; align-items: center; justify-content: center;
+            font-feature-settings: 'tnum';
+        }
+        .step-time {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            color: var(--text-3);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 2px;
+        }
+        .step p { font-size: 14px; color: var(--text-2); margin-top: 4px; }
+        .step strong { color: var(--text); font-weight: 700; }
+        ul.bullets { list-style: none; }
+        ul.bullets li {
+            display: flex; gap: 10px; align-items: flex-start;
+            padding: 8px 0;
+            font-size: 14px; color: var(--text-2);
+        }
+        ul.bullets li::before {
+            content: '';
+            flex-shrink: 0;
+            width: 6px; height: 6px;
+            margin-top: 9px;
+            background: var(--accent);
+            border-radius: 999px;
+        }
+        .quote {
+            font-size: 22px; font-weight: 600;
+            line-height: 1.35;
+            letter-spacing: -0.02em;
+            color: var(--text);
+        }
+        .quote .accent { color: var(--accent); font-style: italic; }
+        .meta {
+            font-size: 12px;
+            color: var(--text-3);
+            font-family: 'DM Mono', monospace;
+            margin-top: 12px;
+        }
+        .footer {
+            margin-top: 72px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            font-size: 12px;
+            color: var(--text-3);
+            display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+        }
+        @media print {
+            body { background: white; }
+            .page { padding: 24px; }
+            .card, .matrix { box-shadow: none; border: 1px solid #ddd; }
+            .section { page-break-inside: avoid; }
+        }
+    </style>
+</head>
+<body>
+    <div class="page">
+
+        <!-- HERO -->
+        <span class="brand"><i data-lucide="sparkles"></i> Akito · one-pager de posicionamiento</span>
+        <h1>Lo que tu hijo le diría<br>al llegar al colegio: <span class="hl">"Akito toy."</span></h1>
+        <p class="subtitle"><strong>Akito</strong> es la plataforma de comunicación colegio-padre con asistencia automatizada como anchor. Cada vez que tu hijo cruza la puerta, marca presencia en una clase, o sale, la app habla en su nombre: <em>aki toy</em>. El QR/NFC es el sensor; el producto real es la palabra que un padre necesita escuchar.</p>
+
+        <!-- EL PROBLEMA -->
+        <div class="section">
+            <span class="section-label">El problema</span>
+            <h2>Los padres se enteran tarde — o no se enteran.</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <h3 style="color:var(--rose);">Hoy</h3>
+                    <p style="font-size:14px;color:var(--text-2);margin-top:6px;">El padre llama al colegio para preguntar si su hijo llegó. La secretaria revisa una lista manual. Pasaron 30 minutos.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--amber);">Si falta</h3>
+                    <p style="font-size:14px;color:var(--text-2);margin-top:6px;">El colegio se entera en la primera clase. Avisa al padre por WhatsApp en horario aleatorio. A veces no avisa.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--rose);">Si sale</h3>
+                    <p style="font-size:14px;color:var(--text-2);margin-top:6px;">El padre no sabe en qué momento su hijo cruzó la puerta. Solo cuando llega a casa, o no llega.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- LA SOLUCIÓN -->
+        <div class="section">
+            <span class="section-label">La solución</span>
+            <h2>El padre recibe un mensaje en cada momento importante.</h2>
+            <div class="card">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div>
+                        <span class="step-time">07:42 AM · ENTRADA</span>
+                        <strong>El estudiante pasa su carnet (QR o NFC) en la puerta.</strong>
+                        <p>Notificación al padre por correo + SMS en menos de 5 segundos: "Mateo llegó al colegio a las 7:42 AM."</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div>
+                        <span class="step-time">08:15 AM · CLASE DE MATEMÁTICAS</span>
+                        <strong>El profesor abre la lista en su celular. El estudiante confirma presente desde el suyo.</strong>
+                        <p>El padre recibe: "Mateo confirmó presente en Matemáticas." Si no confirma, llega: "Mateo no respondió la lista en Matemáticas — revisa."</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div>
+                        <span class="step-time">14:05 PM · SALIDA</span>
+                        <strong>El estudiante pasa su carnet al salir.</strong>
+                        <p>El padre recibe: "Mateo salió del colegio a las 2:05 PM." Cierra el día con tranquilidad.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-num">!</div>
+                    <div>
+                        <span class="step-time">PROACTIVO · AUSENCIA</span>
+                        <strong>Si el estudiante no marcó entrada para las 8:00 AM, el sistema avisa.</strong>
+                        <p>"Mateo no ha llegado al colegio." El padre actúa sin esperar a que el colegio llame.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPETENCIA -->
+        <div class="section">
+            <span class="section-label">vs. competencia</span>
+            <h2>Dónde estamos vs. carnet.plus</h2>
+            <p style="font-size:14px;color:var(--text-2);max-width:680px;margin-bottom:20px;">Carnet.plus (Venezuela, +350 colegios) validó que el mercado paga por digitalizar asistencia. Pero su producto es "carnet inteligente + reportes". El nuestro es comunicación en tiempo real con el padre.</p>
+            <div class="matrix">
+                <div class="matrix-row head">
+                    <div>Feature</div>
+                    <div class="matrix-cell">Carnet.plus</div>
+                    <div class="matrix-cell">Akito</div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Asistencia por QR en entrada/salida</div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Lectura por NFC (tarjeta toca lector)</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Notificación a padres en &lt;5 seg (correo + SMS)</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Asistencia por clase (no solo entrada)</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Confirmación de presencia desde celular del alumno</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Alerta proactiva de ausencia</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">App para padres (timeline del día)</div>
+                    <div class="matrix-cell"><span class="no"><i data-lucide="x"></i>No</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Reportes y exportación</div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                    <div class="matrix-cell"><span class="yes"><i data-lucide="check"></i>Sí</span></div>
+                </div>
+                <div class="matrix-row">
+                    <div class="matrix-feature">Años en mercado</div>
+                    <div class="matrix-cell"><span class="partial"><i data-lucide="clock"></i>+3 años</span></div>
+                    <div class="matrix-cell"><span class="partial"><i data-lucide="rocket"></i>MVP</span></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUOTE -->
+        <div class="section">
+            <div class="card card-dark">
+                <span style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#82cc28;font-weight:800;">Pitch en una frase</span>
+                <p class="quote" style="color:#ffffff;margin-top:14px;">"Tu hijo te dice <span class="accent">aki toy</span> sin tener que sacar el celular. Akito habla por él."</p>
+            </div>
+        </div>
+
+        <!-- A QUIÉN VENDER -->
+        <div class="section">
+            <span class="section-label">A quién venderle primero</span>
+            <h2>Colegios privados de Panamá, gama media-alta.</h2>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>Por qué este segmento</h3>
+                    <ul class="bullets">
+                        <li>Pueden pagar mensualidad por estudiante sin pedir descuento.</li>
+                        <li>Compiten por matrícula con servicios diferenciadores — la app del padre es vendible.</li>
+                        <li>Padres demandantes (la mensualidad alta crea expectativa de atención).</li>
+                        <li>Decisión rápida (director / dueño decide; sin licitación).</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h3>Por qué no otros (todavía)</h3>
+                    <ul class="bullets">
+                        <li><strong>Colegios públicos:</strong> ciclo de compra largo, presupuesto bloqueado, sensibilidad a costo.</li>
+                        <li><strong>Universidades:</strong> el "padre notificado" no aplica — el alumno es adulto.</li>
+                        <li><strong>Otros países:</strong> primero validar en Panamá donde ya tenés red (Boquete por GuestGuide).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIESGOS -->
+        <div class="section">
+            <span class="section-label">Lo que hay que resolver</span>
+            <h2>Tres frentes antes de vender al primer colegio.</h2>
+            <div class="grid-3">
+                <div class="card">
+                    <span class="pill">Producto</span>
+                    <h3 style="margin-top:10px;">MVP demoable</h3>
+                    <p style="font-size:13px;color:var(--text-2);margin-top:6px;">Prototipo frontend que simule el flujo de los 3 momentos. Sirve para vender el primer piloto sin invertir aún en backend ni lectores.</p>
+                </div>
+                <div class="card">
+                    <span class="pill">Legal</span>
+                    <h3 style="margin-top:10px;">Datos de menores</h3>
+                    <p style="font-size:13px;color:var(--text-2);margin-top:6px;">Ley 81 de protección de datos de Panamá + consentimiento parental explícito. Hay que tener contratos y política de privacidad antes del primer correo enviado.</p>
+                </div>
+                <div class="card">
+                    <span class="pill">Operación</span>
+                    <h3 style="margin-top:10px;">Hardware</h3>
+                    <p style="font-size:13px;color:var(--text-2);margin-top:6px;">Definir si lectores propios en la puerta o BYOD (celular del prefecto escanea). Decisión grande: define costo de implementación y mantenimiento.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- NEXT -->
+        <div class="section">
+            <span class="section-label">Próximo paso</span>
+            <h2>Validar con 1 colegio piloto antes de escribir backend.</h2>
+            <p style="font-size:15px;color:var(--text-2);max-width:680px;">Mismo camino que GuestGuide: prototipo single-file que simule todo el flujo (estudiante marca → padre recibe mockup). Lo mostrás a 3 directores de colegio en Panamá. Si 1 dice "lo quiero", ahí se justifica invertir en backend + lectores + envío real de SMS/correo.</p>
+        </div>
+
+        <div class="footer">
+            <span>Akito · Posicionamiento v0.1</span>
+            <span>2026-05-24</span>
+        </div>
+    </div>
+
+    <script>lucide.createIcons();</script>
+</body>
+</html>
