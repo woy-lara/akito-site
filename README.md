@@ -2,24 +2,20 @@
 
 Real-time presence platform. QR/NFC check-in + instant notifications.
 
-> "Aquí toy" compressed into 4 letters. The brand performs the speech act of whoever just arrived.
+> "Aquí toy" compressed into 4 letters.
 
-## Status
+## What's in this repo
 
-In development. Identity defined; MVP prototype pending.
+This is the **public showcase** of Akito — landing, pitch and moodboard. The product code and roadmap live in a private repo.
 
-Pilot vertical: private schools in Panamá (parents get notified the moment their kid checks in / out / is marked present in class). Will scale to office, gym, events, hospitality.
+- [`index.html`](index.html) — landing
+- [`pitch.html`](pitch.html) — positioning one-pager
+- [`moodboard.html`](moodboard.html) — visual identity exploration
 
-## Files
+## Live
 
-- `pitch.html` — positioning one-pager
-- `moodboard.html` — visual identity exploration (decision: Tech Matte · Azul Eléctrico)
-- `CLAUDE.md` — context for Claude when working on this repo
+https://woy-lara.github.io/akito-site/
 
-## Stack
+## Studio
 
-Single-file HTML for prototype. No build, no backend yet. Deploy via GitHub Pages once MVP is ready.
-
-## Brand
-
-Part of [WOY](https://github.com/woy-lara/woy) studio's portfolio.
+A product of [WOY](https://github.com/woy-lara/woy) studio. Panamá.
